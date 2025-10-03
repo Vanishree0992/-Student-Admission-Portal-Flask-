@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+WTForms
+python-dotenv
+Flask-Mail
+twilio
+gunicorn
+email-validator

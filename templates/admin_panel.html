@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin Panel</h2>
+  <form class="mb-3" method="GET">
+    <div class="input-group">
+      <input name="q" class="form-control" placeholder="Search name or email..." value="{{ request.args.get('q','') }}">
+      <button class="btn btn-outline-secondary">Search</button>
+    </div>
+  </form>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Applied On</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for a in applicants %}
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>{{ a.full_name }}</td>
+          <td>{{ a.email }}</td>
+          <td>{{ a.phone }}</td>
+          <td>{{ a.status }}</td>
+          <td>{{ a.applied_on }}</td>
+          <td><a class="btn btn-sm btn-primary" href="{{ url_for('applicant_detail', applicant_id=a.id) }}">Open</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7">No applicants yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

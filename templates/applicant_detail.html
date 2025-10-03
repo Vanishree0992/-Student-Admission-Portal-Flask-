@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Applicant #{{ applicant.id }}</h4>
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">{{ applicant.full_name }}</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">{{ applicant.email }}</dd>
+
+            <dt class="col-sm-3">Phone</dt>
+            <dd class="col-sm-9">{{ applicant.phone }}</dd>
+
+            <dt class="col-sm-3">DOB</dt>
+            <dd class="col-sm-9">{{ applicant.date_of_birth.strftime("%d %B %Y") if applicant.date_of_birth else "-" }}</dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+              {% if applicant.status == "pending" %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% elif applicant.status == "approved" %}
+                <span class="badge bg-success">Approved</span>
+              {% else %}
+                <span class="badge bg-danger">Rejected</span>
+              {% endif %}
+            </dd>
+
+            <dt class="col-sm-3">Applied On</dt>
+            <dd class="col-sm-9">{{ applicant.applied_on.strftime("%d %B %Y, %I:%M %p") }}</dd>
+
+            <dt class="col-sm-3">Notes</dt>
+            <dd class="col-sm-9">
+              {% if applicant.notes %}
+                <div class="p-2 bg-light border rounded">{{ applicant.notes | nl2br }}</div>
+              {% else %}
+                <em class="text-muted">No notes</em>
+              {% endif %}
+            </dd>
+          </dl>
+        </div>
+
+        <div class="card-footer bg-light">
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label">Admin note (optional)</label>
+              <textarea name="note" class="form-control" rows="3" placeholder="Enter a note for applicant record..."></textarea>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button name="action" value="approve" class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Approve
+              </button>
+              <button name="action" value="reject" class="btn btn-danger">
+                <i class="bi bi-x-circle"></i> Reject
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="mt-3">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
